@@ -1,0 +1,561 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.4">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="nl"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Flappy Bird Shooter - Easy Mode&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;display=swap');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #70c5ce;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: 'Press Start 2P', cursive;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>touch-action: none;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>#gameCanvas {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: block;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 100vh;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.ui-layer {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>top: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>left: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>pointer-events: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>flex-direction: column;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.interactive {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>pointer-events: auto;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>#shootBtn {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>bottom: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>right: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 90px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 90px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #ff4757;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 4px solid #fff;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 14px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 6px 0 #b33939;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>user-select: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>z-index: 10;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: transform 0.1s;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>#shootBtn:active {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: translateY(6px);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 0 0 #b33939;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.scanlines {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: linear-gradient(</p>
+<p class="p1"><span class="Apple-converted-space">                </span>to bottom,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>rgba(255,255,255,0),</p>
+<p class="p1"><span class="Apple-converted-space">                </span>rgba(255,255,255,0) 50%,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>rgba(0,0,0,0.05) 50%,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>rgba(0,0,0,0.05)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-size: 100% 4px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>top: 0; left: 0; right: 0; bottom: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>pointer-events: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>z-index: 5;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;canvas id="gameCanvas"&gt;&lt;/canvas&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="scanlines"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="ui-layer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="startScreen" class="text-center interactive bg-white/90 p-8 rounded-xl shadow-xl border-4 border-blue-400"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h1 class="text-3xl text-blue-500 mb-4 drop-shadow-sm" style="text-shadow: 2px 2px 0 #000;"&gt;VLIEG AVONTUUR&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-gray-600 text-xs mb-6 leading-6 font-sans font-bold"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>GEBRUIK PIJLTJES OM TE VLIEGEN&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>DRUK 'F' OF KNOP OM TE SCHIETEN</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button id="startBtn" class="bg-green-500 hover:bg-green-600 text-white font-bold py-4 px-10 rounded-full border-b-8 border-green-700 active:border-green-500 active:translate-y-2 transition-all text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>START</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="gameOverScreen" class="hidden text-center interactive bg-black/80 p-8 rounded-xl border-4 border-red-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h1 class="text-4xl text-red-500 mb-4"&gt;GAME OVER&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-white mb-6 text-sm"&gt;SCORE: &lt;span id="finalScore" class="text-yellow-400 text-2xl"&gt;0&lt;/span&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button id="restartBtn" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-4 px-10 rounded-full border-b-8 border-blue-700 active:border-blue-500 active:translate-y-2 transition-all text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>NOG EENS</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="scoreDisplay" class="absolute top-6 right-6 text-5xl text-white font-bold drop-shadow-lg hidden pointer-events-none" style="-webkit-text-stroke: 2px black;"&gt;0&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button id="shootBtn" class="interactive touch-manipulation"&gt;SCHIET&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const canvas = document.getElementById('gameCanvas');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const ctx = canvas.getContext('2d');</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// UI</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const startScreen = document.getElementById('startScreen');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const gameOverScreen = document.getElementById('gameOverScreen');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const scoreDisplay = document.getElementById('scoreDisplay');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const finalScoreDisplay = document.getElementById('finalScore');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const startBtn = document.getElementById('startBtn');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const restartBtn = document.getElementById('restartBtn');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const shootBtn = document.getElementById('shootBtn');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>let frames = 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let score = 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let gameState = 'START';</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const keys = { ArrowUp: false, ArrowDown: false, ArrowLeft: false, ArrowRight: false, w: false, a: false, s: false, d: false };</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function resizeCanvas() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>canvas.width = window.innerWidth;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>canvas.height = window.innerHeight;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>window.addEventListener('resize', resizeCanvas);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>resizeCanvas();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Background Decor (Parallax) ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const decor = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>clouds: [],</p>
+<p class="p1"><span class="Apple-converted-space">            </span>hills: [],</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>init: function() {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this.clouds = [];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this.hills = [];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Start met wat wolken</p>
+<p class="p1"><span class="Apple-converted-space">                </span>for(let i=0; i&lt;6; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>this.addCloud(Math.random() * canvas.width);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Start met bergen</p>
+<p class="p1"><span class="Apple-converted-space">                </span>for(let i=0; i&lt;4; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>this.addHill(Math.random() * canvas.width);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>addCloud: function(x) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this.clouds.push({</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>x: x || canvas.width + 100,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>y: Math.random() * (canvas.height * 0.6),</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>speed: 0.5 + Math.random() * 0.8, // Langzame beweging</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>size: 30 + Math.random() * 50,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>opacity: 0.6 + Math.random() * 0.4</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>addHill: function(x) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this.hills.push({</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>x: x || canvas.width + 100,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>y: canvas.height - 20,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>w: 200 + Math.random() * 300,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>h: 100 + Math.random() * 200,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>speed: 1.0, // Langzamer dan de grond (parallax)</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>color: Math.random() &gt; 0.5 ? '#5dade2' : '#5499c7' // Blauw-grijze bergen</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>update: function() {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Nieuwe toevoegen</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (frames % 120 === 0) this.addCloud();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (frames % 300 === 0) this.addHill();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Bewegen</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this.clouds.forEach(c =&gt; c.x -= c.speed);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this.hills.forEach(h =&gt; h.x -= h.speed);</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Opruimen</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this.clouds = this.clouds.filter(c =&gt; c.x &gt; -200);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this.hills = this.hills.filter(h =&gt; h.x &gt; -500);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>draw: function() {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Teken Bergen (Achter)</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this.hills.forEach(h =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.fillStyle = h.color;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.moveTo(h.x, h.y);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.lineTo(h.x + h.w/2, h.y - h.h); // Piek</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.lineTo(h.x + h.w, h.y);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.fill();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// Sneeuwtopje</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.fillStyle = 'rgba(255,255,255,0.7)';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.moveTo(h.x + h.w/2 - 20, h.y - h.h + 30);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.lineTo(h.x + h.w/2, h.y - h.h);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.lineTo(h.x + h.w/2 + 20, h.y - h.h + 30);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.fill();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Teken Wolken</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this.clouds.forEach(c =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.fillStyle = `rgba(255, 255, 255, ${c.opacity})`;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.arc(c.x, c.y, c.size, 0, Math.PI*2);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.arc(c.x + c.size*0.8, c.y + c.size*0.2, c.size*0.7, 0, Math.PI*2);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.arc(c.x - c.size*0.8, c.y + c.size*0.2, c.size*0.7, 0, Math.PI*2);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.fill();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Game Objects ---</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const bird = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>x: 50, y: 150, radius: 18, moveSpeed: 5, rotation: 0,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>draw: function() {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.save();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.translate(this.x, this.y);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>let targetRotation = 0;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (keys.ArrowUp || keys.w) targetRotation = -0.2;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (keys.ArrowDown || keys.s) targetRotation = 0.2;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this.rotation += (targetRotation - this.rotation) * 0.1;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.rotate(this.rotation);</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Lijf</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.fillStyle = '#f1c40f';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.beginPath(); ctx.arc(0, 0, this.radius, 0, Math.PI * 2); ctx.fill();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.strokeStyle = '#000'; ctx.lineWidth = 3; ctx.stroke();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Oog (Groter en schattiger)</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.fillStyle = '#fff';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.beginPath(); ctx.arc(8, -6, 8, 0, Math.PI * 2); ctx.fill();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.stroke();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.fillStyle = '#000';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.beginPath(); ctx.arc(10, -6, 3, 0, Math.PI * 2); ctx.fill();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Snavel</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.fillStyle = '#e67e22';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.beginPath(); ctx.moveTo(10, 2); ctx.lineTo(24, 6); ctx.lineTo(10, 14); ctx.fill(); ctx.stroke();</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Vleugel (wappert)</p>
+<p class="p1"><span class="Apple-converted-space">                </span>let wingOffset = Math.sin(frames * 0.2) * 5;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.fillStyle = '#fff';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.beginPath();<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.ellipse(-6, 6 + wingOffset * 0.5, 10, 6, -0.2, 0, Math.PI * 2);<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.fill(); ctx.stroke();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.restore();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>update: function() {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (keys.ArrowUp || keys.w) this.y -= this.moveSpeed;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (keys.ArrowDown || keys.s) this.y += this.moveSpeed;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (keys.ArrowLeft || keys.a) this.x -= this.moveSpeed;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (keys.ArrowRight || keys.d) this.x += this.moveSpeed;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (this.y &lt; this.radius) this.y = this.radius;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (this.y &gt; canvas.height - 20 - this.radius) this.y = canvas.height - 20 - this.radius;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (this.x &lt; this.radius) this.x = this.radius;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (this.x &gt; canvas.width - this.radius) this.x = canvas.width - this.radius;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const bullets = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>_bullets: [],</p>
+<p class="p1"><span class="Apple-converted-space">            </span>add: function() {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this._bullets.push({ x: bird.x + 10, y: bird.y + 4, speed: 10 });</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>update: function() {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this._bullets = this._bullets.filter(b =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>b.x += b.speed;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>return b.x &lt; canvas.width;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>draw: function() {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.fillStyle = '#ff4757';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this._bullets.forEach(b =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.beginPath(); ctx.arc(b.x, b.y, 6, 0, Math.PI*2); ctx.fill();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>reset: function() { this._bullets = []; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const pipes = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>_pipes: [],</p>
+<p class="p1"><span class="Apple-converted-space">            </span>_flowers: [],</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 70, // Iets breder</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gap: 220, // VEEL groter gat (makkelijker)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>dx: 2, // TRAGER (makkelijker)</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>update: function() {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Minder vaak spawnen omdat het trager gaat (frames % 220)</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (frames % 220 === 0) {<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const minHeight = 80;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const maxHeight = canvas.height - this.gap - minHeight - 50;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const topHeight = Math.floor(Math.random() * (maxHeight - minHeight + 1) + minHeight);</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>this._pipes.push({ x: canvas.width, y: 0, w: this.width, h: topHeight, passed: false, type: 'top' });</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>this._pipes.push({ x: canvas.width, y: topHeight + this.gap, w: this.width, h: canvas.height - (topHeight + this.gap) - 20, type: 'bottom' });</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (Math.random() &gt; 0.4) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>this._flowers.push({</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>x: canvas.width + 15,</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>y: topHeight + (this.gap / 2),</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>r: 22, // Iets grotere bloem</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>active: true,</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>bobOffset: Math.random() * Math.PI * 2 // Voor zweef animatie</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>this._pipes.forEach(p =&gt; p.x -= this.dx);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this._flowers.forEach(f =&gt; f.x -= this.dx);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>this._pipes = this._pipes.filter(p =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (p.type === 'top' &amp;&amp; p.x + p.w &lt; bird.x &amp;&amp; !p.passed) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>score++;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>scoreDisplay.innerText = score;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>p.passed = true;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>return p.x + p.w &gt; -100;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>this._flowers = this._flowers.filter(f =&gt; f.x &gt; -100);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>draw: function() {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.lineWidth = 3;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.strokeStyle = '#27ae60';</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Pipes</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this._pipes.forEach(p =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.fillStyle = '#2ecc71';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.fillRect(p.x, p.y, p.w, p.h);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.strokeRect(p.x, p.y, p.w, p.h);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// Detail (Shine)</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.fillStyle = 'rgba(255,255,255,0.3)';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.fillRect(p.x + 10, p.y, 10, p.h);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// Cap</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>let capH = 30;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>let capY = (p.type === 'top') ? p.h - capH : p.y;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.fillStyle = '#27ae60';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.fillRect(p.x - 4, capY, p.w + 8, capH);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.strokeRect(p.x - 4, capY, p.w + 8, capH);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Flowers (met animatie)</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this._flowers.forEach(f =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if(!f.active) return;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// Zweef effect</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>let bobY = Math.sin(frames * 0.05 + f.bobOffset) * 10;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>let drawY = f.y + bobY;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// Steel</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.beginPath(); ctx.moveTo(f.x, drawY); ctx.lineTo(f.x, drawY + 40); ctx.stroke();</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// Blaadjes draaien langzaam</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.save();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.translate(f.x, drawY);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.rotate(frames * 0.02); // Draai effect</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.fillStyle = '#ff9ff3';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>for(let j=0; j&lt;6; j++) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>ctx.rotate(Math.PI / 3);</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>ctx.beginPath(); ctx.ellipse(0, 15, 8, 15, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.restore();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// Hart</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.fillStyle = '#feca57';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.beginPath(); ctx.arc(f.x, drawY, 12, 0, Math.PI*2); ctx.fill(); ctx.stroke();</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// Gezicht</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.fillStyle = '#000';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.fillRect(f.x - 5, drawY - 4, 3, 3);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.fillRect(f.x + 2, drawY - 4, 3, 3);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.beginPath(); ctx.arc(f.x, drawY + 4, 4, 0, Math.PI, false); ctx.stroke();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>reset: function() { this._pipes = []; this._flowers = []; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const ground = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 20, x: 0,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>draw: function() {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.fillStyle = '#d4ac6e';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.fillRect(0, canvas.height - this.height, canvas.width, this.height);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.fillStyle = '#78c640'; // Gras</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.fillRect(0, canvas.height - this.height, canvas.width, 8);</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>this.x -= pipes.dx;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if(this.x &lt;= -40) this.x = 0;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.fillStyle = 'rgba(0,0,0,0.1)';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>for(let i = this.x; i &lt; canvas.width; i+=40) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.moveTo(i, canvas.height - this.height);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.lineTo(i - 15, canvas.height);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.lineTo(i - 5, canvas.height);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.lineTo(i + 10, canvas.height - this.height);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ctx.fill();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Logic ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function checkCollisions() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Bird vs Pipe (Radius check is forgiving)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>for (let p of pipes._pipes) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (bird.x + bird.radius &gt; p.x &amp;&amp; bird.x - bird.radius &lt; p.x + p.w &amp;&amp;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>bird.y + bird.radius &gt; p.y &amp;&amp; bird.y - bird.radius &lt; p.y + p.h) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>gameOver();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Bird vs Flower</p>
+<p class="p1"><span class="Apple-converted-space">            </span>for (let f of pipes._flowers) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (!f.active) continue;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>let bobY = Math.sin(frames * 0.05 + f.bobOffset) * 10;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>let dx = bird.x - f.x;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>let dy = bird.y - (f.y + bobY);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (Math.sqrt(dx*dx + dy*dy) &lt; bird.radius + f.r) gameOver();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Bullet vs Flower</p>
+<p class="p1"><span class="Apple-converted-space">            </span>for (let bIndex = 0; bIndex &lt; bullets._bullets.length; bIndex++) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>let b = bullets._bullets[bIndex];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>for (let f of pipes._flowers) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (!f.active) continue;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>let bobY = Math.sin(frames * 0.05 + f.bobOffset) * 10;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>let dx = b.x - f.x;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>let dy = b.y - (f.y + bobY);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (Math.sqrt(dx*dx + dy*dy) &lt; 30) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>f.active = false;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>score += 5;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>scoreDisplay.innerText = score;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>bullets._bullets.splice(bIndex, 1);</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>bIndex--;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>createExplosion(f.x, f.y + bobY);</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>break;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>let particles = [];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function createExplosion(x, y) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>for(let i=0; i&lt;15; i++) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>particles.push({</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>x: x, y: y,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>vx: (Math.random() - 0.5) * 12,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>vy: (Math.random() - 0.5) * 12,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>life: 1.0,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>color: `hsl(${Math.random()*60 + 280}, 100%, 70%)`</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function updateParticles() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>particles.forEach(p =&gt; { p.x += p.vx; p.y += p.vy; p.life -= 0.04; });</p>
+<p class="p1"><span class="Apple-converted-space">            </span>particles = particles.filter(p =&gt; p.life &gt; 0);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>particles.forEach(p =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.globalAlpha = p.life;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.fillStyle = p.color;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>ctx.beginPath(); ctx.arc(p.x, p.y, 5, 0, Math.PI*2); ctx.fill();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.globalAlpha = 1.0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function init() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>bird.x = 100; bird.y = canvas.height / 2;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>pipes.reset(); bullets.reset(); decor.init();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>score = 0; frames = 0; scoreDisplay.innerText = 0; particles = [];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>startScreen.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gameOverScreen.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>scoreDisplay.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gameState = 'PLAYING';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>loop();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function gameOver() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gameState = 'GAMEOVER';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>finalScoreDisplay.innerText = score;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>scoreDisplay.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>gameOverScreen.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function loop() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Lucht</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.fillStyle = '#a2d9e0';<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>ctx.fillRect(0, 0, canvas.width, canvas.height);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (gameState === 'PLAYING') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>decor.update();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>pipes.update();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>bird.update();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>bullets.update();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>checkCollisions();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>frames++;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>decor.draw(); // Achter pipes</p>
+<p class="p1"><span class="Apple-converted-space">            </span>pipes.draw();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ground.draw();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>bullets.draw();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>bird.draw();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateParticles();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (gameState === 'PLAYING') requestAnimationFrame(loop);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Input</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function handleShoot(e) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (e.type === 'keydown' &amp;&amp; (e.code === 'KeyF' || e.code === 'Space' || e.code === 'Enter')) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (gameState === 'PLAYING') bullets.add();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>shootBtn.addEventListener('touchstart', (e) =&gt; { e.preventDefault(); if (gameState === 'PLAYING') bullets.add(); });</p>
+<p class="p1"><span class="Apple-converted-space">        </span>shootBtn.addEventListener('mousedown', (e) =&gt; { if (gameState === 'PLAYING') bullets.add(); });</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>window.addEventListener('keydown', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if(keys.hasOwnProperty(e.key) || keys.hasOwnProperty(e.code)) { keys[e.key] = true; keys[e.code] = true; }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>handleShoot(e);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>window.addEventListener('keyup', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">             </span>if(keys.hasOwnProperty(e.key) || keys.hasOwnProperty(e.code)) { keys[e.key] = false; keys[e.code] = false; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>startBtn.addEventListener('click', init);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>restartBtn.addEventListener('click', init);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Start render</p>
+<p class="p1"><span class="Apple-converted-space">        </span>decor.init();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>decor.draw();</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
